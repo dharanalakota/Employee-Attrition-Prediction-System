@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | HR Analytics AI{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-5">
+        HR Analytics Dashboard
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="card shadow stat-card">
+                <h2>1470</h2>
+                <p>Total Employees</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow stat-card">
+                <h2>16%</h2>
+                <p>Attrition Rate</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow stat-card">
+                <h2>3</h2>
+                <p>Departments</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow stat-card">
+                <h2>9</h2>
+                <p>Job Roles</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-5">
+
+        <div class="col-lg-6">
+
+            <div class="card shadow p-4">
+
+                <h4 class="mb-3">
+                    Department Distribution
+                </h4>
+
+                <canvas id="deptChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card shadow p-4">
+
+                <h4 class="mb-3">
+                    Gender Distribution
+                </h4>
+
+                <canvas id="genderChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <div class="col-lg-6">
+
+            <div class="card shadow p-4">
+
+                <h4 class="mb-3">
+                    Education Levels
+                </h4>
+
+                <canvas id="educationChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card shadow p-4">
+
+                <h4 class="mb-3">
+                    Job Role Distribution
+                </h4>
+
+                <canvas id="jobChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+new Chart(document.getElementById("deptChart"),{
+
+type:'pie',
+
+data:{
+
+labels:["HR","Research","Sales"],
+
+datasets:[{
+
+data:[63,961,446]
+
+}]
+
+}
+
+});
+
+new Chart(document.getElementById("genderChart"),{
+
+type:'doughnut',
+
+data:{
+
+labels:["Male","Female"],
+
+datasets:[{
+
+data:[882,588]
+
+}]
+
+}
+
+});
+
+new Chart(document.getElementById("educationChart"),{
+
+type:'bar',
+
+data:{
+
+labels:["Below College","College","Bachelor","Master","Doctor"],
+
+datasets:[{
+
+label:"Employees",
+
+data:[170,282,572,398,48]
+
+}]
+
+}
+
+});
+
+new Chart(document.getElementById("jobChart"),{
+
+type:'bar',
+
+data:{
+
+labels:["Sales","Research","Manager","HR"],
+
+datasets:[{
+
+label:"Employees",
+
+data:[326,292,102,63]
+
+}]
+
+}
+
+});
+
+</script>
+
+{% endblock %}

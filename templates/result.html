@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-md-7">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body text-center p-5">
+
+<h1 class="mb-4">
+Prediction Result
+</h1>
+
+{% if "Stay" in prediction %}
+
+<div class="alert alert-success">
+
+<h2>✅ {{ prediction }}</h2>
+
+<p>
+The employee is likely to continue with the organization.
+</p>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-danger">
+
+<h2>⚠ {{ prediction }}</h2>
+
+<p>
+The employee has a higher probability of leaving the organization.
+</p>
+
+</div>
+
+{% endif %}
+
+<div class="mt-4">
+
+<a href="/predict"
+class="btn btn-primary btn-lg">
+
+Predict Another Employee
+
+</a>
+
+<a href="/"
+class="btn btn-outline-secondary btn-lg ms-3">
+
+Home
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

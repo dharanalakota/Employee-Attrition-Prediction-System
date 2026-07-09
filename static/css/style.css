@@ -1,0 +1,48 @@
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f5f7fb;
+}
+
+.hero{
+    padding:90px 0;
+}
+
+.hero h1{
+    font-size:48px;
+    font-weight:700;
+    color:#1e3a8a;
+}
+
+.hero p{
+    font-size:18px;
+    color:#555;
+}
+
+.card{
+    border:none;
+    border-radius:18px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.stat-card{
+    text-align:center;
+    padding:30px;
+}
+
+.stat-card h2{
+    color:#2563eb;
+    font-size:42px;
+    font-weight:700;
+}
+
+.feature-card{
+    padding:30px;
+}
+
+footer{
+    margin-top:80px;
+}
